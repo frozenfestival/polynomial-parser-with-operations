@@ -6,3 +6,5 @@ This program accepts inputs of multivariable polynomials in terms of 4 variable 
    
 All of these will have their type preserved when a constant is added to them. 
 Other than the constant term, every term in a polynomial must be of the same type.
+
+parser_while_loop_implementation is where you go to actually use this program.
