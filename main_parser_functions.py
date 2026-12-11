@@ -443,6 +443,12 @@ def poly_extend_keys(poly1, poly2):
     if (poly1[1] == poly2[1]):
         return [poly1[0], poly2[0], poly1[1], poly1[2]]
 
+    if (poly1[0] == {}):
+        return [poly1[0], poly2[0], poly2[1], poly2[2]]
+
+    if (poly2[0] == {}):
+        return [poly1[0], poly2[0], poly1[1], poly1[2]]
+
     if (poly1[1] == ()):
         poly1_value = list(poly1[0].values())[0]
         poly2_key = list(poly2[0].keys())[0]
@@ -453,7 +459,6 @@ def poly_extend_keys(poly1, poly2):
         new_poly1[poly1_key] = poly1_value
 
         poly1[0] = new_poly1
-        # need to make the key in poly1[0] to be the same length as the key in poly2[0]
         return [poly1[0], poly2[0], poly2[1], poly2[2]]
 
     if (poly2[1] == ()):
@@ -466,7 +471,6 @@ def poly_extend_keys(poly1, poly2):
         new_poly2[poly2_key] = poly2_value
 
         poly2[0] = new_poly2
-        # need to make the key in poly1[0] to be the same length as the key in poly2[0]
         return [poly1[0], poly2[0], poly1[1], poly1[2]]
     
 
@@ -614,5 +618,7 @@ def polynomial_explicit_form(poly: list, check='l'):
             explicit_form += current_explicit_form
 
     return explicit_form
+
+
 
 
