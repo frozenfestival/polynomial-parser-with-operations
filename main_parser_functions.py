@@ -385,6 +385,11 @@ def sort_vars(vars, var_type):
 
 # string representation to dictionary representation
 def poly_explicit_to_dict(poly: str):
+    poly = ''.join(poly.split(' '))
+
+    if (poly == '0'):
+        return [{}, (), 'constant']
+    
     poly_var_type = polynomial_var_type(poly)
 
     if (poly_var_type == 'invalid'):
@@ -437,6 +442,33 @@ def poly_explicit_to_dict(poly: str):
 def poly_extend_keys(poly1, poly2):
     if (poly1[1] == poly2[1]):
         return [poly1[0], poly2[0], poly1[1], poly1[2]]
+
+    if (poly1[1] == ()):
+        poly1_value = list(poly1[0].values())[0]
+        poly2_key = list(poly2[0].keys())[0]
+        poly2_key_length = len(poly2_key)
+        poly1_key = tuple([0 for _ in range(poly2_key_length)])
+
+        new_poly1 = {}
+        new_poly1[poly1_key] = poly1_value
+
+        poly1[0] = new_poly1
+        # need to make the key in poly1[0] to be the same length as the key in poly2[0]
+        return [poly1[0], poly2[0], poly2[1], poly2[2]]
+
+    if (poly2[1] == ()):
+        poly2_value = list(poly2[0].values())[0]
+        poly1_key = list(poly1[0].keys())[0]
+        poly1_key_length = len(poly1_key)
+        poly2_key = tuple([0 for _ in range(poly1_key_length)])
+
+        new_poly2 = {}
+        new_poly2[poly2_key] = poly2_value
+
+        poly2[0] = new_poly2
+        # need to make the key in poly1[0] to be the same length as the key in poly2[0]
+        return [poly1[0], poly2[0], poly1[1], poly1[2]]
+    
 
     poly1_keys = list(poly1[0].keys())
     poly2_keys = list(poly2[0].keys())
@@ -541,8 +573,8 @@ def monomial_explicit_form_unsigned(mono: list, check='l'):
 
 
 def polynomial_explicit_form(poly: list, check='l'):
-    if (poly == {}):
-        return 0
+    if (poly[0] == {}):
+        return '0'
 
     vars = poly[1]
     poly = poly[0]
