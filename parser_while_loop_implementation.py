@@ -93,13 +93,13 @@ while (user_input != 'exit'):
                 store_choice = input('Would you like to store and reuse r? Enter yes or no. ')
                 if (store_choice == 'yes'):
                     p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-                    stored_poly = poly_prod_from_ex_to_ex(p1, p2)
+                    stored_poly = r
 
             elif (q != '0' and r == '0'):
                 store_choice = input('Would you like to store and reuse q? Enter yes or no. ')
                 if (store_choice == 'yes'):
                     p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-                    stored_poly = poly_prod_from_ex_to_ex(p1, p2)
+                    stored_poly = q
             print()
 
     else:
