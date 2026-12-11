@@ -572,9 +572,16 @@ def monomial_explicit_form_unsigned(mono: list, check='l'):
     return explict_form
 
 
+def sort_polynomial(poly: dict) -> dict:
+    poly_lex = dict(sorted(poly.items(), reverse=True))
+    return poly_lex
+
+
 def polynomial_explicit_form(poly: list, check='l'):
     if (poly[0] == {}):
         return '0'
+
+    poly[0] = sort_polynomial(poly[0])
 
     vars = poly[1]
     poly = poly[0]
@@ -599,9 +606,11 @@ def polynomial_explicit_form(poly: list, check='l'):
             current_mono = {current_term: abs(current_coeff)}
             current_explicit_form = monomial_explicit_form_unsigned((current_mono, vars), check)
             if (current_coeff < 0):
-                current_explicit_form = '  -  ' + current_explicit_form
+                # current_explicit_form = '  -  ' + current_explicit_form
+                current_explicit_form = ' - ' + current_explicit_form
             else:
-                current_explicit_form = '  +  ' + current_explicit_form
+                # current_explicit_form = '  +  ' + current_explicit_form
+                current_explicit_form = ' + ' + current_explicit_form
             explicit_form += current_explicit_form
 
     return explicit_form
