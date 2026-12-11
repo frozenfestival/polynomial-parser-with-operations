@@ -1,17 +1,5 @@
 from poly_functions_for_parser import *
 
-s1 = 'This program accepts inputs of multivariable polynomials in terms of 4 variable types:'
-s2 = '\n\n1. Constants: This is just a constant term.'
-s3 = '\n2. Regular variables: Stuff like a, b, c, x, y, z. Will accept any lowercase or capital letter, so 52 possibilities.'
-s4 = '\n3. Index variables: Stuff like x0, x5, x23. The x can be any letter, but if you have multiple xi, they must all be the same letter x.'
-s5 = '\n4. Sub index variables: Exactly the same as the index variables, just with x_i instead of xi.'
-s6 = '\n\nAll of these will have their type preserved when a constant is added or multiplied to them. '
-s7 = 'Other than the constant term, every term in a polynomial must be of the same type.'
-
-s = s1 + s2 + s3 + s4 + s5 + s6 + s7
-
-print(s)
-
 user_input = True
 store_choice = None
 q_or_r = None
