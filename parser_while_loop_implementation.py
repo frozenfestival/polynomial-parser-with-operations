@@ -23,9 +23,9 @@ def store_helper(store_choice, store_poly_choice, stored_poly_self):
     return p1, p2
 
 while (user_input != 'exit'):
-
-    print('\nEnter exit in the prompt below to exit the program.')
-    user_input = input('What operation would you like to perform? Enter +, -, *, or /: ').strip()
+    user_input = input("This program performs operations on polynomials. "
+    "Enter '+' for addition, '-' for subtraction, '*' for multiplication, '/' for division, "
+    "or 'exit' to exit the program: ")
 
     if (user_input == 'exit'):
         print('Bye!')
@@ -33,54 +33,74 @@ while (user_input != 'exit'):
     elif (user_input == '+'):
         print('\nThis will be printed in the form of p1 + p2.\n')
         p1, p2 = store_helper(store_choice, p1_or_p2, stored_poly)
-        print(f'p1 + p2 = {poly_add_from_ex_to_ex(p1, p2)}')
+        s = poly_add_from_ex_to_ex(p1, p2)
+        print(f'p1 + p2 = {s}\n')
 
-        store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
-        if (store_choice == 'yes'):
-            p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-            stored_poly = poly_add_from_ex_to_ex(p1, p2)
+        if (s != '0'):
+            store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
+            if (store_choice == 'yes'):
+                p1_or_p2 = input('Would you like to store it as p1 or p2? ')
+                stored_poly = poly_add_from_ex_to_ex(p1, p2)
+            print()
 
     elif (user_input == '-'):
         print('\nThis will be printed in the form of p1 - p2.\n')
         p1, p2 = store_helper(store_choice, p1_or_p2, stored_poly)
-        print(f'p1 - p2 = {poly_sub_from_ex_to_ex(p1, p2)}')
+        s = poly_sub_from_ex_to_ex(p1, p2)
+        print(f'p1 - p2 = {s}\n')
 
-        store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
-        if (store_choice == 'yes'):
-            p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-            stored_poly = poly_sub_from_ex_to_ex(p1, p2)
+        if (s != '0'):
+            store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
+            if (store_choice == 'yes'):
+                p1_or_p2 = input('Would you like to store it as p1 or p2? ')
+                stored_poly = poly_sub_from_ex_to_ex(p1, p2)
+            print()
 
     elif (user_input == '*'):
         print('\nThis will be printed in the form of p1 * p2.\n')
         p1, p2 = store_helper(store_choice, p1_or_p2, stored_poly)
-        print(f'p1 * p2 = {poly_prod_from_ex_to_ex(p1, p2)}')
+        s = poly_prod_from_ex_to_ex(p1, p2)
+        print(f'p1 * p2 = {s}\n')
 
-        store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
-        if (store_choice == 'yes'):
-            p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-            stored_poly = poly_prod_from_ex_to_ex(p1, p2)
-
-    elif (user_input == '/'):
-        print('\nThis will be returned in the form of p1 / p2 = q with a remainder of r (so p1 = q * p2 + r). ' \
-        'If r = 0, it will just say p1 / p2 = q.\n')
-        p1, p2 = store_helper(store_choice, p1_or_p2, stored_poly)
-        print(f'p1 / p2 = {poly_div_from_ex_to_ex(p1, p2)}')
-
-        if ('remainder' in poly_div_from_ex_to_ex(p1, p2)):
-            store_choice = input('Would you like to store and reuse one of these polynomials? Enter yes or no. ')
-            if (store_choice == 'yes'):
-                q_or_r = input('Would you like to store q or r? ')
-                p1_or_p2 = input('Would you like to store it as p1 or p2? ')
-                if (q_or_r == 'q'):
-                    stored_poly = poly_div_q_from_ex_to_ex(p1, p2)
-                if (q_or_r == 'r'):
-                    stored_poly = poly_div_r_from_ex_to_ex(p1, p2)
-
-        else:
+        if (s != '0'):
             store_choice = input('Would you like to store and reuse this polynomial? Enter yes or no. ')
             if (store_choice == 'yes'):
                 p1_or_p2 = input('Would you like to store it as p1 or p2? ')
                 stored_poly = poly_prod_from_ex_to_ex(p1, p2)
+            print()
+
+    elif (user_input == '/'):
+        print('\nThis will be printed in the form of p1 / p2 = q with a remainder of r (so p1 = q * p2 + r). ')
+        p1, p2 = store_helper(store_choice, p1_or_p2, stored_poly)
+        s = poly_div_from_ex_to_ex(p1, p2)
+        print(f'p1 / p2 = {s}')
+
+        q = poly_div_q_from_ex_to_ex(p1, p2)
+        r = poly_div_r_from_ex_to_ex(p1, p2)
+
+        if (q != '0' or r != '0'):
+            if (q != '0' and r != '0'):
+                store_choice = input('Would you like to store and reuse one of these polynomials? Enter yes or no. ')
+                if (store_choice == 'yes'):
+                    q_or_r = input('Would you like to store q or r? ')
+                    p1_or_p2 = input('Would you like to store it as p1 or p2? ')
+                    if (q_or_r == 'q'):
+                        stored_poly = poly_div_q_from_ex_to_ex(p1, p2)
+                    if (q_or_r == 'r'):
+                        stored_poly = poly_div_r_from_ex_to_ex(p1, p2)
+
+            elif (q == '0' and r != '0'):
+                store_choice = input('Would you like to store and reuse r? Enter yes or no. ')
+                if (store_choice == 'yes'):
+                    p1_or_p2 = input('Would you like to store it as p1 or p2? ')
+                    stored_poly = poly_prod_from_ex_to_ex(p1, p2)
+
+            elif (q != '0' and r == '0'):
+                store_choice = input('Would you like to store and reuse q? Enter yes or no. ')
+                if (store_choice == 'yes'):
+                    p1_or_p2 = input('Would you like to store it as p1 or p2? ')
+                    stored_poly = poly_prod_from_ex_to_ex(p1, p2)
+            print()
 
     else:
         print('\nPlease enter either exit, +, -, *, or /.')
