@@ -610,10 +610,8 @@ def polynomial_explicit_form(poly: list, check='l'):
             current_mono = {current_term: abs(current_coeff)}
             current_explicit_form = monomial_explicit_form_unsigned((current_mono, vars), check)
             if (current_coeff < 0):
-                # current_explicit_form = '  -  ' + current_explicit_form
                 current_explicit_form = ' - ' + current_explicit_form
             else:
-                # current_explicit_form = '  +  ' + current_explicit_form
                 current_explicit_form = ' + ' + current_explicit_form
             explicit_form += current_explicit_form
 
