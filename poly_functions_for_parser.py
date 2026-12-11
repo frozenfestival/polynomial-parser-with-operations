@@ -253,10 +253,6 @@ def monomial_monomial_division(mono1, mono2):
     return division_dict
 
 
-def sort_polynomial(poly):
-    poly_lex = dict(sorted(poly.items(), reverse=True))
-    return poly_lex
-
 
 def is_monomial_valid(mono) -> bool:
     mono_term = list(mono.keys())[0]
@@ -331,13 +327,16 @@ def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
         return "You can't divide by zero!"
 
     qr, v, t = polynomial_division(poly1_d, poly2_d)
-    q, r = qr # = (q, r)
-    # p1 = q * p2 + r
+    q, r = qr
     p1 = polynomial_explicit_form(poly1_d)
     p2 = polynomial_explicit_form(poly2_d)
     q = polynomial_explicit_form([q, v, t])
     r = polynomial_explicit_form([r, v, t])
-    poly_div_ex = f'{p1}  =  \n({q})  *  ({p2})  +  \n{r}'
+    # poly_div_ex = f'{p1}  =  \n({q})  *  ({p2})  +  \n{r}'
+    if (r == '0'):
+        poly_div_ex = f'{q}'
+    else:
+        poly_div_ex = f'{q} (q) with a remainder of {r} (r)'
 
     return poly_div_ex
 
