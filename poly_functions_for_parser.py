@@ -15,9 +15,16 @@ def polynomial_addition(poly1, poly2, ref=False):
         poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
 
     if (poly1 == {}):
-        return poly2
+        if (ref == True):
+            return poly2
+        else:
+            return [poly2, v, t]
+        
     if (poly2 == {}):
-        return poly1
+        if (ref == True):
+            return poly1
+        else:
+            return [poly1, v, t]
     
     poly_sum = {}
 
@@ -35,6 +42,9 @@ def polynomial_addition(poly1, poly2, ref=False):
         else:
             poly_sum[key] = poly2[key]
 
+    if (poly_sum == {}):
+        poly_sum = {}
+
     if (ref == True):
         return poly_sum
     else:
@@ -46,6 +56,12 @@ def polynomial_subtraction(poly1, poly2, ref=False):
         pass
     else:
         poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
+
+    if (poly1 == poly2):
+        if (ref == True):
+            return {}
+        else:
+            return [{}, v, t]
 
     negative_poly2 = poly2.copy()
     for k in poly2.keys():
@@ -168,8 +184,13 @@ def polynomial_multiplication(poly1, poly2, ref=False):
     else:
         poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
 
-    if (len(poly1) == 0 or len(poly2) == 0):
-        return {}
+    if (poly1 == {} or poly2 == {}):
+        poly_prod = {}
+        if (ref == True):
+            return poly_prod
+        else:
+            return [poly_prod, (), 'constant']
+
 
     poly1_terms = list(poly1.keys()) 
     poly1_coeffs = list(poly1.values())
@@ -252,8 +273,16 @@ def polynomial_division(poly1, poly2, ref=False):
     else:
         poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
 
+    if (poly2 == {}):
+        raise ZeroDivisionError('Division by zero not allowed.')
+
     if (poly1 == {}):
-        return ({}, {})
+        qr_tuple = ({}, {})
+        if (ref == True):
+            return qr_tuple
+        else:
+            return [qr_tuple, (), 'constant']
+    
     
     poly1 = sort_polynomial(poly1)
     poly2 = sort_polynomial(poly2)
@@ -297,6 +326,10 @@ def polynomial_division(poly1, poly2, ref=False):
 def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+
+    if (poly2_d[0] == {}):
+        return "You can't divide by zero!"
+
     qr, v, t = polynomial_division(poly1_d, poly2_d)
     q, r = qr # = (q, r)
     # p1 = q * p2 + r
@@ -307,3 +340,5 @@ def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly_div_ex = f'{p1}  =  \n({q})  *  ({p2})  +  \n{r}'
 
     return poly_div_ex
+
+
