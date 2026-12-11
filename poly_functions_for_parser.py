@@ -341,3 +341,32 @@ def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
     return poly_div_ex
 
 
+def poly_div_q_from_ex_to_ex(poly1: str, poly2: str) -> str:
+    poly1_d = poly_explicit_to_dict(poly1)
+    poly2_d = poly_explicit_to_dict(poly2)
+
+    if (poly2_d[0] == {}):
+        return "You can't divide by zero!"
+
+    qr, v, t = polynomial_division(poly1_d, poly2_d)
+    q, _ = qr
+    q = polynomial_explicit_form([q, v, t])
+
+    return q
+
+
+def poly_div_r_from_ex_to_ex(poly1: str, poly2: str) -> str:
+    poly1_d = poly_explicit_to_dict(poly1)
+    poly2_d = poly_explicit_to_dict(poly2)
+
+    if (poly2_d[0] == {}):
+        return "You can't divide by zero!"
+
+    qr, v, t = polynomial_division(poly1_d, poly2_d)
+    _, r = qr
+    r = polynomial_explicit_form([r, v, t])
+
+    return r
+
+
+
