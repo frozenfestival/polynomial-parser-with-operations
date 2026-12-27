@@ -2,29 +2,12 @@ from main_parser_functions import *
 from fractions import Fraction
 
 
-def polynomial_addition(poly1, poly2, ref=False):
-    # reference is used to know if this is a standalone function call
-    # or if another function (like polynomial_multiplication) is calling (referencing) it
-    # since in that case, the keys have already been extended
-    if (ref == True):
-        # if ref == True, then we already have the vars and var_type in the main function
-        # so we're free to pass just poly1 and poly2 to this function
-        # without having to worry about the vars or var_type
-        pass
-    else:
-        poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
-
+def polynomial_addition(poly1, poly2):
     if (poly1 == {}):
-        if (ref == True):
-            return poly2
-        else:
-            return [poly2, v, t]
+        return poly2
         
     if (poly2 == {}):
-        if (ref == True):
-            return poly1
-        else:
-            return [poly1, v, t]
+        return poly1
     
     poly_sum = {}
 
@@ -45,53 +28,41 @@ def polynomial_addition(poly1, poly2, ref=False):
     if (poly_sum == {}):
         poly_sum = {}
 
-    if (ref == True):
-        return poly_sum
-    else:
-        return [poly_sum, v, t]
+    return poly_sum
 
 
-def polynomial_subtraction(poly1, poly2, ref=False):
-    if (ref == True):
-        pass
-    else:
-        poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
-
+def polynomial_subtraction(poly1, poly2):
     if (poly1 == poly2):
-        if (ref == True):
-            return {}
-        else:
-            return [{}, v, t]
+        return {}
 
     negative_poly2 = poly2.copy()
     for k in poly2.keys():
         negative_poly2[k] = -1 * poly2[k]
 
-    if (ref == True):
-        return polynomial_addition(poly1, negative_poly2, True)
-    else:
-        return [polynomial_addition(poly1, negative_poly2, True), v, t]
+    return polynomial_addition(poly1, negative_poly2)
 
 
-def polynomial_addition_general(poly_list: list, ref=False):
+def polynomial_addition_general(poly_list: list):
     if (len(poly_list) == 0):
         return {}
     if (len(poly_list) == 1):
         return poly_list[0]
     if (len(poly_list) == 2):
-        return polynomial_addition(poly_list[0], poly_list[1], ref)
+        return polynomial_addition(poly_list[0], poly_list[1])
     if (len(poly_list) >= 3):
-        total_sum = polynomial_addition(poly_list[0], poly_list[1], ref)
+        total_sum = polynomial_addition(poly_list[0], poly_list[1])
         for i in range(2, len(poly_list)):
-            total_sum = polynomial_addition(total_sum, poly_list[i], ref)
+            total_sum = polynomial_addition(total_sum, poly_list[i])
         return total_sum
 
 
 def poly_add_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
+
     poly_sum = polynomial_addition(poly1_d, poly2_d)
-    poly_sum_ex = polynomial_explicit_form(poly_sum)
+    poly_sum_ex = polynomial_explicit_form([poly_sum, v, t])
 
     return poly_sum_ex
 
@@ -99,8 +70,10 @@ def poly_add_from_ex_to_ex(poly1: str, poly2: str) -> str:
 def poly_sub_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
+
     poly_sub = polynomial_subtraction(poly1_d, poly2_d)
-    poly_sub_ex = polynomial_explicit_form(poly_sub)
+    poly_sub_ex = polynomial_explicit_form([poly_sub, v, t])
 
     return poly_sub_ex
 
@@ -108,12 +81,7 @@ def poly_sub_from_ex_to_ex(poly1: str, poly2: str) -> str:
 
 
 
-def monomial_monomial_multiplication(mono1, mono2, ref=False):
-    if (ref == True):
-        pass
-    else:
-        mono1, mono2, v, t = poly_extend_keys(mono1, mono2)
-
+def monomial_monomial_multiplication(mono1, mono2):
     if (len(mono1) >= 2 or len(mono2) >= 2):
         raise ValueError('Error: only 0 or monomial inputs are allowed as inputs')
     
@@ -136,18 +104,10 @@ def monomial_monomial_multiplication(mono1, mono2, ref=False):
 
     product_dict[product_term] = product_coeff
 
-    if (ref == True):
-        return product_dict
-    else:
-        return [product_dict, v, t]
+    return product_dict
 
 
-def monomial_polynomial_multiplication(mono, poly, ref=False):
-    if (ref == True):
-        pass
-    else:
-        mono, poly, v, t = poly_extend_keys(mono, poly)
-
+def monomial_polynomial_multiplication(mono, poly):
     if (len(mono) >= 2):
         raise ValueError('Error: only 0 or monomial inputs are allowed in the first slot')
 
@@ -167,30 +127,17 @@ def monomial_polynomial_multiplication(mono, poly, ref=False):
         current_poly_term = poly_terms[i]
         current_poly_coeff = poly_coeffs[i]
         current_poly_dict = {current_poly_term: current_poly_coeff}
-        product = monomial_monomial_multiplication(mono, current_poly_dict, True)
+        product = monomial_monomial_multiplication(mono, current_poly_dict)
         product_list.append(product)
 
-    product_dict = polynomial_addition_general(product_list, True)    
+    product_dict = polynomial_addition_general(product_list)    
 
-    if (ref == True):
-        return product_dict
-    else:
-        return [product_dict, v, t]
+    return product_dict
 
 
-def polynomial_multiplication(poly1, poly2, ref=False):
-    if (ref == True):
-        pass
-    else:
-        poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
-
+def polynomial_multiplication(poly1, poly2):
     if (poly1 == {} or poly2 == {}):
-        poly_prod = {}
-        if (ref == True):
-            return poly_prod
-        else:
-            return [poly_prod, (), 'constant']
-
+        return {}
 
     poly1_terms = list(poly1.keys()) 
     poly1_coeffs = list(poly1.values())
@@ -200,22 +147,21 @@ def polynomial_multiplication(poly1, poly2, ref=False):
         current_poly_term = poly1_terms[i]
         current_poly_coeff = poly1_coeffs[i]
         current_poly_dict = {current_poly_term: current_poly_coeff}
-        product = monomial_polynomial_multiplication(current_poly_dict, poly2, True)
+        product = monomial_polynomial_multiplication(current_poly_dict, poly2)
         product_list.append(product)
 
-    product_dict = polynomial_addition_general(product_list, True)
+    product_dict = polynomial_addition_general(product_list)
 
-    if (ref == True):
-        return product_dict
-    else:
-        return [product_dict, v, t]
+    return product_dict
 
 
 def poly_prod_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
+
     poly_prod = polynomial_multiplication(poly1_d, poly2_d)
-    poly_prod_ex = polynomial_explicit_form(poly_prod)
+    poly_prod_ex = polynomial_explicit_form([poly_prod, v, t])
 
     return poly_prod_ex
 
@@ -253,7 +199,6 @@ def monomial_monomial_division(mono1, mono2):
     return division_dict
 
 
-
 def is_monomial_valid(mono) -> bool:
     mono_term = list(mono.keys())[0]
     check = True
@@ -263,22 +208,13 @@ def is_monomial_valid(mono) -> bool:
     return check
 
 
-def polynomial_division(poly1, poly2, ref=False):
-    if (ref == True):
-        pass
-    else:
-        poly1, poly2, v, t = poly_extend_keys(poly1, poly2)
-
+def polynomial_division(poly1, poly2):
     if (poly2 == {}):
         raise ZeroDivisionError('Division by zero not allowed.')
 
     if (poly1 == {}):
         qr_tuple = ({}, {})
-        if (ref == True):
-            return qr_tuple
-        else:
-            return [qr_tuple, (), 'constant']
-    
+        return qr_tuple   
     
     poly1 = sort_polynomial(poly1)
     poly2 = sort_polynomial(poly2)
@@ -297,41 +233,37 @@ def polynomial_division(poly1, poly2, ref=False):
             div = {}
             temp = monomial_monomial_division(cur, poly2_first)
             if (is_monomial_valid(temp)):
-                #quotients.update(div)
                 div = temp
                 quotients.append(div)
                 break
             else:
-                #remainders.update(cur)
                 remainders.append(cur)
                 del poly1_next_copy[term]
-        T = polynomial_multiplication(div, poly2, True)
-        poly1_next = sort_polynomial(polynomial_subtraction(poly1_next_copy, T, True))
+        T = polynomial_multiplication(div, poly2)
+        poly1_next = sort_polynomial(polynomial_subtraction(poly1_next_copy, T))
 
-    quotient = polynomial_addition_general(quotients, True)
-    remainder = polynomial_addition_general(remainders, True)
+    quotient = polynomial_addition_general(quotients)
+    remainder = polynomial_addition_general(remainders)
 
     qr_tuple = (quotient, remainder)
 
-    if (ref == True):
-        return qr_tuple
-    else:
-        return [qr_tuple, v, t]
+    return qr_tuple
 
 
 def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
 
-    if (poly2_d[0] == {}):
+    if (poly2_d == {}):
         return "You can't divide by zero!"
 
-    qr, v, t = polynomial_division(poly1_d, poly2_d)
-    q, r = qr
+    q, r = polynomial_division(poly1_d, poly2_d)
     q = polynomial_explicit_form([q, v, t])
     r = polynomial_explicit_form([r, v, t])
 
-    poly_div_ex = f'{q} (q) with a remainder of {r} (r)'
+    # poly_div_ex = f'{q} (q) with a remainder of {r} (r)'
+    poly_div_ex = f'{q} (q)  R  {r} (r)'
 
     return poly_div_ex
 
@@ -339,9 +271,9 @@ def poly_div_from_ex_to_ex(poly1: str, poly2: str) -> str:
 def poly_div_q_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
 
-    qr, v, t = polynomial_division(poly1_d, poly2_d)
-    q, _ = qr
+    q, _ = polynomial_division(poly1_d, poly2_d)
     q = polynomial_explicit_form([q, v, t])
 
     return q
@@ -350,9 +282,9 @@ def poly_div_q_from_ex_to_ex(poly1: str, poly2: str) -> str:
 def poly_div_r_from_ex_to_ex(poly1: str, poly2: str) -> str:
     poly1_d = poly_explicit_to_dict(poly1)
     poly2_d = poly_explicit_to_dict(poly2)
+    poly1_d, poly2_d, v, t = poly_extend_keys(poly1_d, poly2_d)
 
-    qr, v, t = polynomial_division(poly1_d, poly2_d)
-    _, r = qr
+    _, r = polynomial_division(poly1_d, poly2_d)
     r = polynomial_explicit_form([r, v, t])
 
     return r
